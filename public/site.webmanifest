@@ -1,10 +1,10 @@
 {
-  "name": "Beacon — Dynamic Island & AI Companion for macOS",
+  "name": "Beacon — Free Mac Notch Focus App",
   "short_name": "Beacon",
-  "description": "The Intentional Dynamic Island & Companion Workspace for macOS.",
+  "description": "A free, open-source MacBook notch app for goals, habits and focus.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FAF8EE",
+  "background_color": "#07080B",
   "theme_color": "#07080B",
   "icons": [
     {
