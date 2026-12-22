@@ -1,14 +1,10 @@
 import React from "react";
 
-interface WaitlistBannerProps {
-  slotsRemaining: number;
-}
-
-export const WaitlistBanner: React.FC<WaitlistBannerProps> = ({ slotsRemaining }) => {
+export const WaitlistBanner: React.FC = () => {
   return (
-    <div className="beacon-top-banner" role="region" aria-label="Batch Announcement">
+    <div className="beacon-top-banner" role="region" aria-label="Distribution Announcement">
       <span>
-        BATCH 01 · {slotsRemaining} / 500 PIONEER LICENSES REMAIN · $18 LAUNCH LIFETIME · 14-DAY TRIAL · RAISES TO $29 LATER
+        BEACON IS FREE & OPEN SOURCE · DOWNLOAD THE MAC APP ON GITHUB
       </span>
     </div>
   );

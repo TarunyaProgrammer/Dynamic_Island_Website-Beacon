@@ -1,10 +1,10 @@
 import React from "react";
 
 interface WaitlistNavbarProps {
-  onJoinClick: () => void;
+  githubUrl: string;
 }
 
-export const WaitlistNavbar: React.FC<WaitlistNavbarProps> = ({ onJoinClick }) => {
+export const WaitlistNavbar: React.FC<WaitlistNavbarProps> = ({ githubUrl }) => {
   return (
     <nav className="beacon-navbar" aria-label="Main Navigation">
       <a href="#" className="beacon-nav-logo">
@@ -27,15 +27,19 @@ export const WaitlistNavbar: React.FC<WaitlistNavbarProps> = ({ onJoinClick }) =
           <a href="#engineering">ENGINEERING</a>
         </li>
         <li>
+          <a href="/about">ABOUT</a>
+        </li>
+        <li>
+          <a href="/contact">CONTACT</a>
+        </li>
+        <li>
           <a href="https://x.com/tarunyakesh" target="_blank" rel="noopener noreferrer">
             @TARUNYAKESH
           </a>
         </li>
       </ul>
 
-      <button onClick={onJoinClick} className="beacon-nav-cta">
-        RESERVE LICENSE
-      </button>
+      <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="beacon-nav-cta">DOWNLOAD FREE</a>
     </nav>
   );
 };

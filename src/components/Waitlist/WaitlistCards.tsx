@@ -1,15 +1,15 @@
 import React from "react";
 
 interface WaitlistCardsProps {
-  onJoinClick: () => void;
+  githubUrl: string;
 }
 
 const surfaces = [
-  { name: "Notch HUD", action: "Glance at momentum.", body: "Streaks, timers and media stay at the top edge of your work, not in another window.", image: "/assets/notch-island-clean.png" },
-  { name: "Menu Bar", action: "Check progress in one click.", body: "Your daily state is there when you need it, without opening the workspace.", image: "/assets/menubar-hub-clean.png" },
-  { name: "Command Engine", action: "Update without touching the mouse.", body: "Use ⌘⇧B to add progress or begin a focus sprint while your hands stay on the keyboard.", image: "/assets/command-engine-clean.png" },
-  { name: "Workspace", action: "See the system behind the streak.", body: "Review milestones, trajectory and the work that compounds over time.", image: "/assets/dashboard-clean.png" },
-  { name: "Spirit", action: "Break down what feels too large.", body: "An optional AI companion for pacing and milestone planning when you explicitly call on it.", image: "/assets/spirit-companion-clean.png" },
+  { name: "Notch HUD", action: "Glance at momentum.", body: "Streaks, timers and media stay at the top edge of your work, not in another window." },
+  { name: "Menu Bar", action: "Check progress in one click.", body: "Your daily state is there when you need it, without opening the workspace." },
+  { name: "Command Engine", action: "Update without touching the mouse.", body: "Use ⌘⇧B to add progress or begin a focus sprint while your hands stay on the keyboard." },
+  { name: "Workspace", action: "See the system behind the streak.", body: "Review milestones, trajectory and the work that compounds over time." },
+  { name: "Spirit", action: "Break down what feels too large.", body: "An optional AI companion for pacing and milestone planning when you explicitly call on it." },
 ];
 
 const models = [
@@ -18,7 +18,8 @@ const models = [
   ["Duration", "100 hours of deep work"], ["Avoidance", "30 days without social media"],
 ];
 
-export const WaitlistCards: React.FC<WaitlistCardsProps> = ({ onJoinClick }) => (
+export const WaitlistCards: React.FC<WaitlistCardsProps> = ({ githubUrl }) => {
+  return (
   <>
     <section className="context-section" aria-labelledby="context-title">
       <div className="context-copy">
@@ -36,10 +37,9 @@ export const WaitlistCards: React.FC<WaitlistCardsProps> = ({ onJoinClick }) => 
         <h2 id="surfaces-title">Five surfaces. One state.</h2>
         <p>The notch is where you glance. Beacon is where everything stays in sync.</p>
       </div>
-      <div className="surface-rail">
-        {surfaces.map((surface) => <article className="surface-card" key={surface.name}>
-          <img src={surface.image} alt={`${surface.name} in Beacon`} loading="lazy" />
-          <div><p className="surface-name">{surface.name}</p><h3>{surface.action}</h3><p>{surface.body}</p></div>
+      <div className="surface-index">
+        {surfaces.map((surface) => <article className="surface-entry" key={surface.name}>
+          <p className="surface-name">{surface.name}</p><h3>{surface.action}</h3><p>{surface.body}</p>
         </article>)}
       </div>
     </section>
@@ -61,32 +61,28 @@ export const WaitlistCards: React.FC<WaitlistCardsProps> = ({ onJoinClick }) => 
 
     <section id="pioneer" className="pioneer-section" aria-labelledby="pioneer-title">
       <div>
-        <p className="section-kicker">Early access · Mac focus overlay</p>
-        <h2 id="pioneer-title">$18 once. Keep Beacon forever.</h2>
-        <p>Launch offer with 14-day trial included. Price raises to $29 once the core workflow is proven.</p>
+        <p className="section-kicker">Open Source · macOS focus companion</p>
+        <h2 id="pioneer-title">Beacon is free. Make it yours.</h2>
+        <p>Download and use the open-source app for free. Get Beacon personalized to your workflow with added features, starting at $10.</p>
       </div>
       <div className="pioneer-inclusions">
         <span>All five Beacon surfaces</span>
         <span>All six progress models</span>
-        <span>Unlimited personal Macs</span>
-        <span>Future core app updates</span>
-        <span>14-day risk-free trial</span>
-        <span>30-day refund guarantee</span>
-        <p>Optional cloud services, if introduced, are separately priced.</p>
+        <span>Free to download and use</span>
+        <span>Open-source code on GitHub</span>
+        <span>Local-first app experience</span>
+        <span>Optional custom features</span>
         <div className="pioneer-student-rate">
-          <div className="student-rate-header">
-            <span className="student-rate-pill">STUDENT & EDUCATOR ACCESS</span>
+          <div className="custom-offer-copy">
+            <span className="student-rate-pill">PERSONALIZE BEACON</span>
+            <strong className="custom-offer-price">$10</strong>
+            <p className="student-rate-desc">Starting price for a personalized app with extra features built around your workflow.</p>
           </div>
-          <p className="student-rate-desc">
-            Studying or building early? We offer a discounted Pioneer rate. Send a direct message to{" "}
-            <a href="https://x.com/tarunyakesh" target="_blank" rel="noopener noreferrer" className="student-rate-link">
-              @tarunyakesh on X ↗
-            </a>{" "}
-            for an instant academic access code.
-          </p>
+          <a href="mailto:tarunya.programmer@gmail.com?subject=Personalize%20Beacon" className="student-rate-link">Request your personalized app ↗</a>
         </div>
-        <button type="button" onClick={onJoinClick} className="pioneer-button">Reserve $18 Pioneer License</button>
+        <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="pioneer-button">Download Beacon free</a>
       </div>
     </section>
   </>
-);
+  );
+};

@@ -1,10 +1,10 @@
 import React from "react";
 
 interface WaitlistHeroProps {
-  onJoinClick: () => void;
+  githubUrl: string;
 }
 
-export const WaitlistHero: React.FC<WaitlistHeroProps> = ({ onJoinClick }) => {
+export const WaitlistHero: React.FC<WaitlistHeroProps> = ({ githubUrl }) => {
   return (
     <section id="hardware" className="beacon-hero-section">
       {/* Background Cinematic Studio Image Layer */}
@@ -25,7 +25,7 @@ export const WaitlistHero: React.FC<WaitlistHeroProps> = ({ onJoinClick }) => {
         {/* Left Column: Bold Titles, Telemetry & Action Button */}
         <div className="beacon-hero-text-col">
           <div className="cinematic-eyebrow-pill">
-            <span>EARLY ACCESS · MAC FOCUS OVERLAY · BATCH 01</span>
+            <span>OFFICIAL DISTRIBUTION RELEASE · MAC FOCUS OVERLAY</span>
           </div>
 
           <h1 className="beacon-hero-headline">
@@ -34,8 +34,8 @@ export const WaitlistHero: React.FC<WaitlistHeroProps> = ({ onJoinClick }) => {
           </h1>
 
           <p className="beacon-hero-subhead">
-            Beacon is an early-access Mac focus overlay that keeps goals, streaks, focus sessions and
-            momentum one glance away.
+            Beacon is a free, open-source macOS companion that keeps goals, streaks, focus sessions and
+            momentum one glance away. Download the app from GitHub; request a personalized build when you need more.
           </p>
 
           <div className="beacon-stats-cluster">
@@ -50,25 +50,30 @@ export const WaitlistHero: React.FC<WaitlistHeroProps> = ({ onJoinClick }) => {
             </div>
             <div className="beacon-stat-sep"></div>
             <div className="beacon-stat-block">
-              <div className="beacon-stat-num">$18</div>
-              <div className="beacon-stat-lbl">LAUNCH LIFETIME · 14D TRIAL</div>
+              <div className="beacon-stat-num">$0</div>
+              <div className="beacon-stat-lbl">OPEN SOURCE · FREE</div>
             </div>
           </div>
 
           <div className="beacon-hero-actions-row">
-            <button onClick={onJoinClick} className="beacon-hero-cta group">
-              <span>RESERVE $18 PIONEER ACCESS</span>
+            <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="beacon-hero-cta group" aria-label="Download free Beacon app from GitHub">
+              <span>DOWNLOAD FREE</span>
               <div className="cta-nested-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
                   <line x1="12" y1="5" x2="12" y2="19" />
                   <polyline points="19 12 12 19 5 12" />
                 </svg>
               </div>
-            </button>
+            </a>
 
-            <button onClick={onJoinClick} className="hero-secondary-action">
-              14-day trial · No payment today
-            </button>
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero-secondary-action"
+            >
+              Browse source & releases on GitHub
+            </a>
           </div>
         </div>
 

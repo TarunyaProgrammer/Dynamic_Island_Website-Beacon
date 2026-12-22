@@ -1,19 +1,10 @@
-import React, { useEffect, useState } from "react";
-import { exportWaitlistCSV } from "../../services/waitlistService";
+import React from "react";
 
-interface WaitlistFooterProps { onJoinClick: () => void; }
+interface WaitlistFooterProps {
+  githubUrl: string;
+}
 
-export const WaitlistFooter: React.FC<WaitlistFooterProps> = ({ onJoinClick }) => {
-  const [showAdminExport, setShowAdminExport] = useState(false);
-  useEffect(() => {
-    if (window.location.search.includes("admin=export")) setShowAdminExport(true);
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.ctrlKey && event.shiftKey && event.key === "E") setShowAdminExport((shown) => !shown);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
-
+export const WaitlistFooter: React.FC<WaitlistFooterProps> = ({ githubUrl }) => {
   return (
     <footer className="whoop-footer-root">
       <div className="footer-compact">
@@ -46,29 +37,28 @@ export const WaitlistFooter: React.FC<WaitlistFooterProps> = ({ onJoinClick }) =
           <a href="#surfaces">Five surfaces</a>
           <a href="#models">Progress models</a>
           <a href="#engineering">Local-first engineering</a>
+          <a href="/about">About Beacon</a>
+          <a href="/principles">Product principles</a>
+          <a href="/contact">Contact</a>
           <a href="https://x.com/tarunyakesh" target="_blank" rel="noopener noreferrer">
             Building in public on X ↗
           </a>
         </nav>
 
-        {/* Col 3: Pioneer Access & Student Discount */}
+        {/* Col 3: Free download & custom builds */}
         <div className="footer-action">
-          <div className="footer-col-header">PIONEER ACCESS</div>
-          <p>Batch 01 eligibility: $18 early-access launch price with 14-day trial (raises to $29 later).</p>
+          <div className="footer-col-header">FREE DOWNLOAD</div>
+          <p>Get the open-source macOS app directly from GitHub. No waitlist or license required.</p>
           <div className="footer-student-callout">
-            <span className="footer-student-label">Student or educator?</span>
+            <span className="footer-student-label">Want custom features?</span>
             <a
-              href="https://x.com/tarunyakesh"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="mailto:tarunya.programmer@gmail.com?subject=Beacon%20custom%20features"
               className="footer-student-link"
             >
-              DM @tarunyakesh on X for student pricing ↗
+              Add custom features from $10 ↗
             </a>
           </div>
-          <button type="button" onClick={onJoinClick} className="footer-reserve-btn">
-            Reserve Pioneer License
-          </button>
+          <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="footer-reserve-btn">Download Beacon</a>
         </div>
       </div>
 
@@ -91,11 +81,6 @@ export const WaitlistFooter: React.FC<WaitlistFooterProps> = ({ onJoinClick }) =
         </div>
         <div className="footer-bottom-right">
           <span>Local-first SQLite · 0.1% CPU · Universal macOS</span>
-          {showAdminExport && (
-            <button onClick={exportWaitlistCSV} className="whoop-admin-export-btn">
-              Export local CSV
-            </button>
-          )}
         </div>
       </div>
     </footer>
