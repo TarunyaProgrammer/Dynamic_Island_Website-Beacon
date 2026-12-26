@@ -1,10 +1,10 @@
 import React from "react";
 
 interface WaitlistFloatingDockProps {
-  githubUrl: string;
+  downloadUrl: string;
 }
 
-export const WaitlistFloatingDock: React.FC<WaitlistFloatingDockProps> = ({ githubUrl }) => {
+export const WaitlistFloatingDock: React.FC<WaitlistFloatingDockProps> = ({ downloadUrl }) => {
   return (
     <aside className="beacon-dock-wrapper" aria-label="Free Beacon download">
       <div className="beacon-dock-capsule">
@@ -17,7 +17,7 @@ export const WaitlistFloatingDock: React.FC<WaitlistFloatingDockProps> = ({ gith
 
         <div className="beacon-dock-form">
           <a
-            href={githubUrl}
+            href={downloadUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="beacon-dock-submit"

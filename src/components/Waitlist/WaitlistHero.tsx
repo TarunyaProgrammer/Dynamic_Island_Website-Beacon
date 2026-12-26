@@ -1,10 +1,11 @@
 import React from "react";
 
 interface WaitlistHeroProps {
-  githubUrl: string;
+  downloadUrl: string;
+  repositoryUrl: string;
 }
 
-export const WaitlistHero: React.FC<WaitlistHeroProps> = ({ githubUrl }) => {
+export const WaitlistHero: React.FC<WaitlistHeroProps> = ({ downloadUrl, repositoryUrl }) => {
   return (
     <section id="hardware" className="beacon-hero-section">
       {/* Background Cinematic Studio Image Layer */}
@@ -56,7 +57,7 @@ export const WaitlistHero: React.FC<WaitlistHeroProps> = ({ githubUrl }) => {
           </div>
 
           <div className="beacon-hero-actions-row">
-            <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="beacon-hero-cta group" aria-label="Download free Beacon app from GitHub">
+            <a href={downloadUrl} target="_blank" rel="noopener noreferrer" className="beacon-hero-cta group" aria-label="Download free Beacon app from GitHub">
               <span>DOWNLOAD FREE</span>
               <div className="cta-nested-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -67,7 +68,7 @@ export const WaitlistHero: React.FC<WaitlistHeroProps> = ({ githubUrl }) => {
             </a>
 
             <a
-              href={githubUrl}
+              href={repositoryUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hero-secondary-action"

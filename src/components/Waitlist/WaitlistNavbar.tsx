@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
 
 interface WaitlistNavbarProps {
-  githubUrl: string;
+  downloadUrl: string;
 }
 
-export const WaitlistNavbar: React.FC<WaitlistNavbarProps> = ({ githubUrl }) => {
+export const WaitlistNavbar: React.FC<WaitlistNavbarProps> = ({ downloadUrl }) => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -53,7 +53,7 @@ export const WaitlistNavbar: React.FC<WaitlistNavbarProps> = ({ githubUrl }) => 
       </ul>
 
       <div className="beacon-nav-actions">
-        <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="beacon-nav-cta">DOWNLOAD FREE</a>
+        <a href={downloadUrl} target="_blank" rel="noopener noreferrer" className="beacon-nav-cta">DOWNLOAD FREE</a>
         <button
           className="beacon-menu-toggle"
           type="button"
@@ -74,7 +74,7 @@ export const WaitlistNavbar: React.FC<WaitlistNavbarProps> = ({ githubUrl }) => 
         <div className="beacon-menu-footer">
           <a href="/about" onClick={closeMenu}>About Beacon</a>
           <a href="/contact" onClick={closeMenu}>Contact</a>
-          <a href={githubUrl} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>Get the app <span>↗</span></a>
+          <a href={downloadUrl} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>Get the app <span>↗</span></a>
         </div>
       </div>
     </nav>

@@ -5,7 +5,7 @@ import { WaitlistHero } from "./WaitlistHero";
 import { WaitlistCards } from "./WaitlistCards";
 import { WaitlistFloatingDock } from "./WaitlistFloatingDock";
 import { WaitlistFooter } from "./WaitlistFooter";
-const githubUrl = "https://github.com/TarunyaProgrammer/Dynamic_Island";
+import { appReleaseUrl, appRepositoryUrl } from "../../constants/links";
 
 export const WaitlistPage: React.FC = () => {
   return (
@@ -14,21 +14,21 @@ export const WaitlistPage: React.FC = () => {
       <WaitlistBanner />
 
       {/* 2. Minimalist Sticky Navbar */}
-      <WaitlistNavbar githubUrl={githubUrl} />
+      <WaitlistNavbar downloadUrl={appReleaseUrl} />
 
       {/* 3. Section 1: Pitch Black Hero (Side-by-Side Typography & Angled 3D MacBook) */}
       <main>
-        <WaitlistHero githubUrl={githubUrl} />
+        <WaitlistHero downloadUrl={appReleaseUrl} repositoryUrl={appRepositoryUrl} />
 
         {/* 4. Section 2: Crisp White Editorial Proof Section with 4 Tall Cards */}
-        <WaitlistCards githubUrl={githubUrl} />
+        <WaitlistCards downloadUrl={appReleaseUrl} />
       </main>
 
       {/* 5. Minimalist Swiss Footer */}
-      <WaitlistFooter githubUrl={githubUrl} />
+      <WaitlistFooter downloadUrl={appReleaseUrl} />
 
       {/* 6. Persistent Floating Bottom Dock */}
-      <WaitlistFloatingDock githubUrl={githubUrl} />
+      <WaitlistFloatingDock downloadUrl={appReleaseUrl} />
     </div>
   );
 };

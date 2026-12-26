@@ -10,7 +10,7 @@ describe("Open-source welcome page", () => {
     expect(screen.getByRole("heading", { name: /Meet BEACON/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Get Beacon on GitHub/i })).toHaveAttribute(
       "href",
-      "https://github.com/TarunyaProgrammer/Dynamic_Island",
+      "https://github.com/TarunyaProgrammer/Dynamic_Island/releases/tag/v1.1.0",
     );
     expect(screen.getByText(/Beacon’s core app is free/i)).toBeInTheDocument();
     expect(screen.getByText(/personalized builds with extra features start at \$10/i)).toBeInTheDocument();

@@ -1,7 +1,6 @@
 import React from "react";
 import "../../styles/welcome.css";
-
-const downloadUrl = "https://github.com/TarunyaProgrammer/Dynamic_Island";
+import { appReleaseUrl } from "../../constants/links";
 
 export const WelcomePage: React.FC = () => {
   const handleGoHome = (event: React.MouseEvent) => {
@@ -26,7 +25,7 @@ export const WelcomePage: React.FC = () => {
               <h1 id="welcome-title"><span>Meet</span>{" "}<strong>BEACON.</strong></h1>
               <p>Your work just got a quieter place to live. Download the app and source directly from GitHub.</p>
               <div className="welcome-hero-actions">
-                <a href={downloadUrl} target="_blank" rel="noopener noreferrer" className="welcome-primary-action">Get Beacon on GitHub</a>
+                <a href={appReleaseUrl} target="_blank" rel="noopener noreferrer" className="welcome-primary-action">Get Beacon on GitHub</a>
                 <a href="mailto:tarunya.programmer@gmail.com?subject=Beacon%20custom%20features" className="welcome-secondary-action">Ask about custom features · from $10</a>
               </div>
             </div>

@@ -1,10 +1,10 @@
 import React from "react";
 
 interface WaitlistFooterProps {
-  githubUrl: string;
+  downloadUrl: string;
 }
 
-export const WaitlistFooter: React.FC<WaitlistFooterProps> = ({ githubUrl }) => {
+export const WaitlistFooter: React.FC<WaitlistFooterProps> = ({ downloadUrl }) => {
   return (
     <footer className="whoop-footer-root">
       <div className="footer-compact">
@@ -58,7 +58,7 @@ export const WaitlistFooter: React.FC<WaitlistFooterProps> = ({ githubUrl }) => 
               Add custom features from $10 ↗
             </a>
           </div>
-          <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="footer-reserve-btn">Download Beacon</a>
+          <a href={downloadUrl} target="_blank" rel="noopener noreferrer" className="footer-reserve-btn">Download Beacon</a>
         </div>
       </div>
 

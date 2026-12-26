@@ -1,7 +1,7 @@
 import React from "react";
 
 interface WaitlistCardsProps {
-  githubUrl: string;
+  downloadUrl: string;
 }
 
 const surfaces = [
@@ -18,7 +18,7 @@ const models = [
   ["Duration", "100 hours of deep work"], ["Avoidance", "30 days without social media"],
 ];
 
-export const WaitlistCards: React.FC<WaitlistCardsProps> = ({ githubUrl }) => {
+export const WaitlistCards: React.FC<WaitlistCardsProps> = ({ downloadUrl }) => {
   return (
   <>
     <section className="context-section" aria-labelledby="context-title">
@@ -80,7 +80,7 @@ export const WaitlistCards: React.FC<WaitlistCardsProps> = ({ githubUrl }) => {
           </div>
           <a href="mailto:tarunya.programmer@gmail.com?subject=Personalize%20Beacon" className="student-rate-link">Request your personalized app ↗</a>
         </div>
-        <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="pioneer-button">Download Beacon free</a>
+        <a href={downloadUrl} target="_blank" rel="noopener noreferrer" className="pioneer-button">Download Beacon free</a>
       </div>
     </section>
   </>
