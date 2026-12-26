@@ -315,7 +315,7 @@ html,body{margin:0;padding:0;width:100%;min-height:100%;background-color:#07080b
   left: 20px;
 }
 .beacon-dock-capsule {
-  width: min(590px, calc(100vw - 40px));
+  width: min(440px, calc(100vw - 40px));
   min-height: 58px;
   height: auto;
   gap: 16px;
@@ -328,15 +328,15 @@ html,body{margin:0;padding:0;width:100%;min-height:100%;background-color:#07080b
 .beacon-dock-context { min-width: 150px; gap: 3px; }
 .beacon-dock-context strong { font-size: 12px; }
 .beacon-dock-context span { font-size: 10px; }
-.beacon-dock-form { justify-content: flex-end; gap: 10px; }
+.beacon-dock-form { flex: 0 0 auto; justify-content: flex-end; gap: 10px; }
 .beacon-dock-submit { height: 46px; min-width: 132px; padding: 0 18px; border-radius: 11px; background: var(--amber); font-size: 11px; letter-spacing: .01em; }
 .beacon-dock-submit:hover { background: var(--amberLight); }
 
 @media (max-width: 620px) {
   .beacon-dock-wrapper { right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); left: 12px; }
-  .beacon-dock-capsule { width: calc(100vw - 24px); min-height: 50px; padding: 4px; border-radius: 14px; }
-  .beacon-dock-context { display: none; }
-  .beacon-dock-form { width: 100%; gap: 8px; }
+  .beacon-dock-capsule { width: calc(100vw - 24px); min-height: 50px; padding: 4px 4px 4px 14px; border-radius: 14px; }
+  .beacon-dock-context { display: flex; min-width: 0; }
+  .beacon-dock-form { width: auto; flex: 0 0 auto; gap: 8px; }
   .beacon-dock-submit { height: 42px; min-width: 118px; padding: 0 14px; font-size: 10px; }
 }
 
@@ -383,7 +383,7 @@ html,body{margin:0;padding:0;width:100%;min-height:100%;background-color:#07080b
 .custom-offer-copy { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 7px 14px; }
 .custom-offer-copy .student-rate-pill { grid-column: 1 / -1; }
 .custom-offer-price { color: var(--amberLight); font: 800 34px/.95 var(--font-display); letter-spacing: -.06em; }
-.custom-offer-copy .student-rate-desc { max-width: 32ch; }
+.custom-offer-copy .student-rate-desc { max-width: 32ch; margin: 0; color: #d0ccc4; font: 500 12px/1.5 var(--font-body); }
 @media (max-width: 620px) { .pioneer-student-rate { align-items: flex-start; flex-direction: column; gap: 14px; } }
 .student-rate-header { display: flex; align-items: center; gap: 6px; }
 .student-rate-pill { color: var(--amberLight); font: 700 9.5px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
@@ -661,22 +661,22 @@ html,body{margin:0;padding:0;width:100%;min-height:100%;background-color:#07080b
     pointer-events: auto;
     width: calc(100vw - 24px);
     max-width: 500px;
-    min-height: 48px;
-    height: 48px;
-    padding: 4px 4px 4px 12px;
-    gap: 8px;
-    border-radius: 9999px;
+    min-height: 50px;
+    height: auto;
+    padding: 4px 4px 4px 14px;
+    gap: 10px;
+    border-radius: 14px;
   }
 
-  .beacon-dock-context { display: none; }
+  .beacon-dock-context { display: flex; min-width: 0; }
   .beacon-dock-divider { display: none; }
-  .beacon-dock-form { width: 100%; min-width: 0; display: flex; align-items: center; gap: 6px; }
+  .beacon-dock-form { width: auto; flex: 0 0 auto; min-width: 0; display: flex; align-items: center; gap: 6px; }
   .beacon-dock-submit {
-    height: 40px;
-    padding: 0 14px;
+    height: 42px;
+    padding: 0 16px;
     font-size: 11px;
     flex-shrink: 0;
-    border-radius: 9999px;
+    border-radius: 11px;
   }
 
   .beacon-dock-error-badge {
